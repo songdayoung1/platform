@@ -1,0 +1,17 @@
+services:
+  redis-replica:
+    image: redis:7.2
+    container_name: platform-redis-replica
+    ports:
+      - "6380:6379"
+    command: [
+      "redis-server",
+      "--replicaof", "platform-redis", "6379",
+      "--appendonly", "yes"
+    ]
+    networks:
+      - platform_default
+
+networks:
+  platform_default:
+    external: true
