@@ -6,11 +6,51 @@ services:
       - "6380:6379"
     command: [
       "redis-server",
-      "--replicaof", "platform-redis", "6379",
+      "--replicaof", "redis", "6379",
+      "--replica-read-only", "yes",
       "--appendonly", "yes"
     ]
     networks:
       - platform_default
+
+  redis-sentinel-1:
+    image: redis:7.2
+    container_name: platform-redis-sentinel-1
+    ports:
+      - "26379:26379"
+    volumes:
+      - ./src/main/java/kr/co/platform/sentinel/sentinel-1.conf:/etc/redis/sentinel.conf
+    command: ["redis-server", "/etc/redis/sentinel.conf", "--sentinel"]
+    networks:
+      - platform_default
+    depends_on:
+      - redis-replica
+
+  redis-sentinel-2:
+    image: redis:7.2
+    container_name: platform-redis-sentinel-2
+    ports:
+      - "26380:26379"
+    volumes:
+      - ./src/main/java/kr/co/platform/sentinel/sentinel-2.conf:/etc/redis/sentinel.conf
+    command: ["redis-server", "/etc/redis/sentinel.conf", "--sentinel"]
+    networks:
+      - platform_default
+    depends_on:
+      - redis-replica
+
+  redis-sentinel-3:
+    image: redis:7.2
+    container_name: platform-redis-sentinel-3
+    ports:
+      - "26381:26379"
+    volumes:
+      - ./src/main/java/kr/co/platform/sentinel/sentinel-3.conf:/etc/redis/sentinel.conf
+    command: ["redis-server", "/etc/redis/sentinel.conf", "--sentinel"]
+    networks:
+      - platform_default
+    depends_on:
+      - redis-replica
 
 networks:
   platform_default:

@@ -25,7 +25,13 @@ services:
     command: redis-server --appendonly yes
     volumes:
       - redis-data:/data
+    networks:
+      - platform_default
 
 volumes:
   mysql-data:
   redis-data:
+
+networks:
+  platform_default:
+    name: platform_default
