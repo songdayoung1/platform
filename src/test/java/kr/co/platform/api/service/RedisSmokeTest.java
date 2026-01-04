@@ -9,7 +9,7 @@ class RedisSmokeTest {
 
     @Test
     void redis_ping_and_set_get() {
-        LettuceConnectionFactory cf = new LettuceConnectionFactory("localhost", 6379);
+        LettuceConnectionFactory cf = new LettuceConnectionFactory("localhost", 6380);
         cf.setDatabase(0);
         cf.afterPropertiesSet();
 
